@@ -1,0 +1,11 @@
+# Everything the frozen ffmpeg-normalize needs, pinned. Installed on Windows / Python 3.12.
+# NOT listed on purpose:
+#   mutagen   GPL-2.0-or-later (ffmpeg-normalize imports it only for ReplayGain tags;
+#             scripts/patch_ffmpeg_normalize.py removes that use)
+# ffmpeg-normalize itself is installed with --no-deps (see the workflow) so pip cannot pull it in.
+ffmpeg-progress-yield==1.1.4
+markdown-it-py==4.3.0
+mdurl==0.1.2
+Pygments==2.21.0
+rich==15.0.0
+rich-argparse==1.8.0
