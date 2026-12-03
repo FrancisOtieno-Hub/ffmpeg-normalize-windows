@@ -103,6 +103,37 @@ jobs:
           python tests/run_tests.py --ffmpeg "$APP/ffmpeg/ffmpeg.exe" --data "$(cygpath -m "$PWD")/testdata" \
             --work "$(cygpath -m "$RUNNER_TEMP")/ffn work" -- "$APP/ffmpeg-normalize.exe"
 
+      - name: Test - the window can start (Tcl/Tk loads)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\ffmpeg-normalize-windows\ffmpeg-normalize-window.exe" -ArgumentList "--check" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "window check failed with exit code $($p.ExitCode)" }
+
+      - name: Test - the finished window program normalizes files (self-test mode)
+        shell: pwsh
+        run: |
+          $app = Join-Path $PWD "dist\ffmpeg-normalize-windows"
+          $dir = Join-Path $env:RUNNER_TEMP ("gui test " + [char]0xE9)
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $uni = "sauti-" + [char]0xE9 + "-" + [char]0x4E0D + ".wav"
+          Copy-Item testdata\quiet.wav (Join-Path $dir $uni)
+          Copy-Item testdata\video.mkv (Join-Path $dir "video.mkv")
+          Copy-Item testdata\quiet.mp3 (Join-Path $dir "quiet.mp3")
+          $report = Join-Path $env:RUNNER_TEMP "gui-report.txt"
+          $env:FFN_SELFTEST_REPORT = $report
+          $files = Get-ChildItem $dir | ForEach-Object { '"' + $_.FullName + '"' }
+          $p = Start-Process -FilePath "$app\ffmpeg-normalize-window.exe" -ArgumentList (@("--selftest") + $files) -Wait -PassThru
+          if (Test-Path $report) { Get-Content $report -Encoding UTF8 }
+          if ($p.ExitCode -eq 77) {
+            Write-Warning "no desktop on this runner: the window self-test was skipped"
+          } elseif ($p.ExitCode -ne 0) {
+            throw "window self-test failed with exit code $($p.ExitCode)"
+          } else {
+            $env:PYTHONUTF8 = "1"
+            python tests\check_loudness.py "$app\ffmpeg\ffmpeg.exe" -23 $dir
+            if ($LASTEXITCODE -ne 0) { throw "loudness check of the window results failed" }
+          }
+
       - name: Zip, source package and checksums
         run: |
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then VER="${GITHUB_REF_NAME}"; else VER="dev-${GITHUB_SHA::7}"; fi
