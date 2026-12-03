@@ -1,8 +1,8 @@
 ## ffmpeg-normalize for Windows (unofficial build)
 
-A portable Windows build of [ffmpeg-normalize](https://github.com/slhck/ffmpeg-normalize), which makes the loudness of audio and video files consistent (EBU R128, peak or RMS). Unzip it and run `ffmpeg-normalize.exe` from PowerShell or Command Prompt; see `README.txt` in the zip for examples. No installation, no Python, no ffmpeg to set up.
+A portable Windows build of [ffmpeg-normalize](https://github.com/slhck/ffmpeg-normalize), which makes the loudness of audio and video files consistent (EBU R128, peak or RMS). Unzip it and run `ffmpeg-normalize-window.exe`: drag in audio or video files, choose a loudness target and a format, click **Normalize**. The command-line program `ffmpeg-normalize.exe` is in the same folder (see `README.txt`). No installation, no Python, no ffmpeg to set up.
 
-**This is an experimental, unofficial build. It is not made or endorsed by the ffmpeg-normalize project or by FFmpeg.** This first build has no window yet; it is a command-line program.
+**This is an experimental, unofficial build. It is not made or endorsed by the ffmpeg-normalize project or by FFmpeg.**
 
 ### Downloads
 
@@ -13,9 +13,9 @@ A portable Windows build of [ffmpeg-normalize](https://github.com/slhck/ffmpeg-n
 
 ### What was tested
 
-For every build, an automatic test on Windows runs the finished `ffmpeg-normalize.exe` on synthetic audio and video and measures the result with ffmpeg's own loudness meter: EBU R128 to a target loudness, peak and RMS normalization, output as WAV, FLAC, AAC, AC-3 and ALAC, MP3/M4A/FLAC input, a video file (video kept, audio normalized, MKV and MP4), file names with spaces and non-English characters, that an existing output file is not overwritten and the input files are not changed, and that `--replaygain` gives a clear message.
+For every build, an automatic test on Windows runs the finished `ffmpeg-normalize.exe` on synthetic audio and video and measures the result with ffmpeg's own loudness meter: EBU R128 to a target loudness, peak and RMS normalization, output as WAV, FLAC, AAC, AC-3 and ALAC, MP3/M4A/FLAC input, a video file (video kept, audio normalized, MKV and MP4), file names with spaces and non-English characters, that an existing output file is not overwritten and the input files are not changed, and that `--replaygain` gives a clear message. It also runs the finished window program in a built-in self-test mode on three files (WAV with a non-English name, MKV video, MP3) and measures the results.
 
-Not tested yet by a person on a Windows PC, and not covered by the automatic test: real recordings and real films, very long files, multi-track files, and everything not listed above. Please report what you find.
+Tested by hand on a Windows PC (command-line program only, one WhatsApp MP3 and one MP4): both finished and measured about -23 LUFS, the video kept its picture. Not tested yet by a person on a Windows PC: the window itself (clicking, dragging files in, Cancel), very long files, multi-track files, and everything not listed above. Please report what you find.
 
 ### What is different from the original
 

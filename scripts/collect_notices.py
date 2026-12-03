@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect licence texts of the Python packages (and Python) that go into the bundle.
+"""Collect licence texts of the Python packages (and Python/Tcl/Tk) that go into the bundle.
 
 usage: collect_notices.py REQUIREMENTS.txt OUTDIR
 Writes OUTDIR/THIRD-PARTY-NOTICES.md and OUTDIR/<package>-<version>/<licence files>.
@@ -66,6 +66,10 @@ def main():
             (out / "Python-LICENSE.txt").write_bytes(candidate.read_bytes())
             extra.append("Python itself: PSF licence text in Python-LICENSE.txt")
             break
+    for lic in sorted(base.glob("tcl/**/license.terms"))[:4]:
+        target = out / ("Tcl-Tk-%s-license.terms" % lic.parent.name)
+        target.write_bytes(lic.read_bytes())
+        extra.append("Tcl/Tk (the window): %s" % target.name)
     lines = ["# Third-party software in the Python part of this bundle", "",
              "| Package | Version | Licence (from its metadata) | Home page | Licence files |",
              "|---|---|---|---|---|"]

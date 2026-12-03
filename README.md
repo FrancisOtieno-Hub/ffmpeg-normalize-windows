@@ -1,13 +1,13 @@
 # ffmpeg-normalize for Windows (unofficial build)
 
-Builds a portable Windows version of [ffmpeg-normalize](https://github.com/slhck/ffmpeg-normalize) (MIT), a batch audio loudness normalizer, that needs no installation: `ffmpeg-normalize.exe` (command line) and a minimal LGPL build of FFmpeg in the `ffmpeg` folder next to it, so nobody has to install Python or FFmpeg.
+Builds a portable Windows version of [ffmpeg-normalize](https://github.com/slhck/ffmpeg-normalize) (MIT), a batch audio loudness normalizer, that needs no installation: `ffmpeg-normalize-window.exe` (a small drag-and-drop window), `ffmpeg-normalize.exe` (command line) and a minimal LGPL build of FFmpeg in the `ffmpeg` folder next to them, so nobody has to install Python or FFmpeg.
 
 Unofficial: not made or endorsed by the ffmpeg-normalize project or by FFmpeg.
 
 ## How it is built (GitHub Actions, `.github/workflows/build.yml`)
 
 1. **Linux job**: `scripts/build_ffmpeg.sh` fetches FFmpeg at a pinned commit, cross-compiles a minimal `ffmpeg.exe` (LGPL only, no external libraries), and fails if a requested component is missing or the licence is not plain LGPL. `tests/make_testdata.py` makes synthetic test audio and video.
-2. **Windows job**: installs the pinned packages from `packaging/requirements.txt`, installs ffmpeg-normalize with `--no-deps`, **removes its use of the GPL-2.0+ library mutagen** (`scripts/patch_ffmpeg_normalize.py`; the patch fails the build if the upstream text is not exactly what it expects), freezes with PyInstaller (`packaging/ffn.spec`), adds ffmpeg and licence notices, then **runs `tests/run_tests.py` against the finished `ffmpeg-normalize.exe`** (loudness targets measured with ffmpeg's own `ebur128` filter) before zipping.
+2. **Windows job**: installs the pinned packages from `packaging/requirements.txt`, installs ffmpeg-normalize with `--no-deps`, **removes its use of the GPL-2.0+ library mutagen** (`scripts/patch_ffmpeg_normalize.py`; the patch fails the build if the upstream text is not exactly what it expects), freezes both programs with PyInstaller (`packaging/ffn.spec`), adds ffmpeg and licence notices, then **runs `tests/run_tests.py` against the finished `ffmpeg-normalize.exe`** (loudness targets measured with ffmpeg's own `ebur128` filter) and **runs the finished window program in its `--selftest` mode** (`gui/ffn_gui.py`) before zipping. `tests/test_gui.py` tests the window code on Linux under a virtual display (not part of the Windows job).
 
 ## What is different from upstream
 
