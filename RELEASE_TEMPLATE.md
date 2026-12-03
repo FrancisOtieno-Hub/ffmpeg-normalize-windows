@@ -15,7 +15,7 @@ A portable Windows build of [ffmpeg-normalize](https://github.com/slhck/ffmpeg-n
 
 For every build, an automatic test on Windows runs the finished `ffmpeg-normalize.exe` on synthetic audio and video and measures the result with ffmpeg's own loudness meter: EBU R128 to a target loudness, peak and RMS normalization, output as WAV, FLAC, AAC, AC-3 and ALAC, MP3/M4A/FLAC input, a video file (video kept, audio normalized, MKV and MP4), file names with spaces and non-English characters, that an existing output file is not overwritten and the input files are not changed, and that `--replaygain` gives a clear message. It also runs the finished window program in a built-in self-test mode on three files (WAV with a non-English name, MKV video, MP3) and measures the results.
 
-Tested by hand on a Windows PC (command-line program only, one WhatsApp MP3 and one MP4): both finished and measured about -23 LUFS, the video kept its picture. Not tested yet by a person on a Windows PC: the window itself (clicking, dragging files in, Cancel), very long files, multi-track files, and everything not listed above. Please report what you find.
+Tested by hand on a Windows PC: one WhatsApp MP3 and one MP4, through the command-line program and through the window. Both finished and measured about -23 LUFS, and the video kept its picture. Not tested yet by a person on a Windows PC: very long files, multi-track files, and everything not listed above. Please report what you find.
 
 ### What is different from the original
 
